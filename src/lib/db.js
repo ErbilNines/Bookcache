@@ -128,8 +128,11 @@ export async function addWork(meta, chapters, addedAt) {
     url: meta.url || '',                                // canonical link (open original)
     words: meta.words || total,
     chapters: (chapters || []).length,
-    chaptersTotal: meta.chaptersTotal ?? ((chapters || []).length || null),
-    status: meta.status || 'complete',
+    chaptersTotal: Object.prototype.hasOwnProperty.call(meta, 'chaptersTotal')
+      ? (meta.chaptersTotal ?? null)
+      : ((chapters || []).length || null),
+    status: meta.status || (meta.source === 'ao3' ? 'ongoing' : 'complete'),
+    paused: meta.paused === true,
     // Ongoing works are followed by default so a sync re-checks them for new
     // chapters — same rule as FicStash.
     follow: (meta.status && meta.status !== 'complete') || false,

@@ -174,9 +174,10 @@ export function withinRetention(iso, days, now) {
 // A work is complete once it reaches its declared final chapter, even if the
 // source's own "complete" flag still lags. declaredTotal null/0 = unknown →
 // status unchanged. Pure helper for the sync engine's auto-complete.
-export function resolveCompletion(status, count, declaredTotal) {
+export function resolveCompletion(status, count, declaredTotal, trustedSource = '') {
   if (status === 'complete') return 'complete';
-  if (declaredTotal && count >= declaredTotal) return 'complete';
+  if (trustedSource !== 'ao3' && (trustedSource === 'royalroad' || trustedSource === 'scribblehub') &&
+      declaredTotal && count >= declaredTotal) return 'complete';
   return status || 'ongoing';
 }
 

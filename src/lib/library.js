@@ -10,7 +10,7 @@ export function mapWork(row) {
   const isUpload = (row.source || 'upload') === 'upload';
   const isAo3 = row.source === 'ao3';
   const pos = getReadingPos(row.id); // { chapter, pct } | null
-  const chaptersTotal = row.chaptersTotal ?? row.chapters ?? 1;
+  const chaptersTotal = row.chaptersTotal ?? (isAo3 ? null : (row.chapters ?? 1));
   // Approximate a 0..1 progress from the saved chapter + scroll, so cards show a
   // real progress bar (FicStash gets this from synced reading state).
   const progress = pos && chaptersTotal
@@ -39,8 +39,9 @@ export function mapWork(row) {
     words: row.words || 0,
     chapters: row.chapters || 0,
     chaptersTotal,
-    status: row.status || 'complete',
+    status: row.status || (isAo3 ? 'ongoing' : 'complete'),
     follow: !!row.follow,
+    paused: row.paused === true,
     sourceId: row.sourceId || '',
     sourceWorkId: row.sourceId || '',   // FicStash field name (for workUrl)
     sourceUrl: row.url || '',           // canonical link (open at source)
@@ -69,7 +70,13 @@ export async function fetchChapters(workId) {
 
 // Edit-sheet save: snake_case fields (matching FicStash) → on-device record.
 export async function updateWorkFields(workId, fields) {
-  const map = { custom_title: 'customTitle', series_name: 'series', series_index: 'seriesIndex', external_url: 'externalUrl' };
+  const map = {
+    custom_title: 'customTitle',
+    series_name: 'series',
+    series_index: 'seriesIndex',
+    external_url: 'externalUrl',
+    paused: 'paused',
+  };
   const patch = {};
   for (const [k, v] of Object.entries(fields || {})) if (k in map) patch[map[k]] = v;
   if (Object.keys(patch).length) await updateWork(workId, patch);

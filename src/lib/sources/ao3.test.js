@@ -70,6 +70,7 @@ test('parseChapterStat', () => {
   assert.deepEqual(parseChapterStat('2/2'), { chapters: 2, total: 2, status: 'complete' });
   assert.deepEqual(parseChapterStat('3/12'), { chapters: 3, total: 12, status: 'ongoing' });
   assert.deepEqual(parseChapterStat('5/?'), { chapters: 5, total: null, status: 'ongoing' });
+  assert.deepEqual(parseChapterStat(''), { chapters: 0, total: null, status: 'ongoing' });
 });
 
 test('parseWork pulls clean metadata (not the raw page title)', () => {
