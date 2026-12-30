@@ -4,6 +4,7 @@ import { App as CapApp } from '@capacitor/app';
 import { BottomNav } from './components/chrome.jsx';
 import { AddMenu } from './components/AddMenu.jsx';
 import { LibraryScreen, shelfOf } from './screens/Library.jsx';
+import { LibraryViewerScreen } from './screens/LibraryViewer.jsx';
 import { WhatsNewScreen } from './screens/WhatsNew.jsx';
 import { DiscoverScreen, TagResultsScreen, LaterScreen } from './screens/Discover.jsx';
 import { StoryDetailScreen } from './screens/Detail.jsx';
@@ -163,6 +164,7 @@ export default function App() {
     if (item.screen === 'series') return <SeriesScreen seriesId={p.seriesId} seriesName={p.seriesName} onReload={reload} nav={n} />;
     if (item.screen === 'reader') return <ReaderScreen work={p.work} workId={p.workId} chapterN={p.chapterN} chapterTitle={p.chapterTitle} settings={reader} setSettings={updateReader} nav={n} />;
     if (item.screen === 'about') return <AboutScreen onBack={n.pop} />;
+    if (item.screen === 'libraryviewer') return <LibraryViewerScreen works={works || []} nav={n} />;
     if (item.screen === 'connect') return <ConnectScreen nav={n} />;
     if (item.screen === 'tagresults') return <TagResultsScreen tag={p.tag} onLeave={p.onLeave} onEdit={p.onEdit} onSaved={reload} nav={n} />;
     if (item.screen === 'later') return <LaterScreen onLeave={p.onLeave} onSaved={reload} nav={n} />;
