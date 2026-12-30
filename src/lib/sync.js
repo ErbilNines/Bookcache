@@ -37,8 +37,10 @@ export async function triggerSync({ onProgress } = {}) {
         const fresh = await fetchWork(w.sourceId);
         if (fresh.restricted) continue;
         total = fresh.chapters || 0;
-        status = fresh.status || 'ongoing';
         declaredTotal = fresh.chaptersTotal ?? null;
+        // AO3 is only complete when its own parser explicitly reports complete
+        // with a declared total; an unknown x/? total must remain followable.
+        status = fresh.status === 'complete' && declaredTotal != null ? 'complete' : 'ongoing';
         if (total > stored) newChs = (fresh.chaptersData || []).filter((c) => c.n > stored);
       } else { // royalroad / scribblehub — re-read index page, fetch chapters beyond stored
         const ref = w.source === 'scribblehub' ? (w.url || w.sourceId) : w.sourceId; // SH needs the slugged URL
@@ -62,7 +64,7 @@ export async function triggerSync({ onProgress } = {}) {
           sourceUpdated: new Date().toISOString(),
         });
         newChapters += newChs.length;
-      } else if (status === 'complete') {
+      } else if (status === 'complete' && (w.source !== 'ao3' || declaredTotal != null)) {
         await updateWork(w.id, { status: 'complete', follow: false, chaptersTotal: total });
       }
     } catch (e) {
