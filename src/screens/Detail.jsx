@@ -67,6 +67,7 @@ export function StoryDetailScreen({ work, suggestion, onSaved, onRemoved, onRelo
   const [saveState, setSaveState] = useState(work.saved ? 'saved' : work.wanted ? 'queued' : 'idle');
   const [toast, showToast] = useToast();
   const [showMenu, setShowMenu] = useState(false);
+  const [paused, setPaused] = useState(work.paused === true);
   const [removing, setRemoving] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
   const [savingEdit, setSavingEdit] = useState(false);
@@ -139,6 +140,19 @@ export function StoryDetailScreen({ work, suggestion, onSaved, onRemoved, onRelo
   const openAtSource = () => {
     if (!sourceUrl) { showToast('No source link for this work', 'solar:link-broken-linear'); return; }
     window.open(sourceUrl, '_blank', 'noopener');
+  };
+
+  const togglePaused = async () => {
+    const next = !paused;
+    try {
+      await updateWorkFields(work.id, { paused: next });
+      setPaused(next);
+      setShowMenu(false);
+      onReload?.();
+      showToast(next ? 'Sync paused' : 'Sync resumed', next ? 'solar:pause-circle-bold' : 'solar:play-circle-bold');
+    } catch {
+      showToast("Couldn't update sync — try again", 'solar:danger-triangle-linear');
+    }
   };
 
   const remove = async () => {
@@ -249,7 +263,16 @@ export function StoryDetailScreen({ work, suggestion, onSaved, onRemoved, onRelo
             </button>
           )}
 
-          {!suggestion && ongoing && !work.frozen && !work.restricted && (
+          {!suggestion && ongoing && paused && (
+            <div style={{ display: 'flex', gap: 10, padding: 13, borderRadius: 'var(--radius-md)', background: 'var(--warning-soft)', marginBottom: 18 }}>
+              <Icon icon="solar:pause-circle-bold" size={20} color="var(--warning)" style={{ flexShrink: 0, marginTop: 1 }} />
+              <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+                <b style={{ color: 'var(--text-primary)' }}>Sync paused.</b> BookStash will not check this work for updates until you resume it.
+              </div>
+            </div>
+          )}
+
+          {!suggestion && ongoing && !paused && !work.frozen && !work.restricted && (
             <div style={{ display: 'flex', gap: 10, padding: 13, borderRadius: 'var(--radius-md)', background: 'var(--success-soft, rgba(23,201,100,.12))', marginBottom: 18 }}>
               <Icon icon="solar:refresh-circle-bold" size={20} color="var(--success, #17c964)" style={{ flexShrink: 0, marginTop: 1 }} />
               <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--text-secondary)' }}>
@@ -339,6 +362,16 @@ export function StoryDetailScreen({ work, suggestion, onSaved, onRemoved, onRelo
             <div style={{ flex: 1 }}>
               <div className="set-h">Edit details</div>
               <div className="set-d">{isBook ? 'Rename, set a series & reading order, add a link.' : 'Rename or add a custom link.'}</div>
+            </div>
+          </button>
+        )}
+        {!suggestion && work.source !== 'upload' && (
+          <button className="set-group pressable" style={{ display: 'flex', alignItems: 'center', gap: 13, padding: 14, width: '100%', textAlign: 'left', marginBottom: 10 }}
+            onClick={togglePaused}>
+            <div className="set-ic"><Icon icon={paused ? 'solar:play-circle-linear' : 'solar:pause-circle-linear'} size={18} /></div>
+            <div style={{ flex: 1 }}>
+              <div className="set-h">{paused ? 'Resume sync' : 'Pause sync'}</div>
+              <div className="set-d">{paused ? 'Check this work for new chapters again.' : 'Skip this work during automatic and manual sync.'}</div>
             </div>
           </button>
         )}

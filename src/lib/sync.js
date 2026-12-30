@@ -23,7 +23,7 @@ export async function triggerSync({ onProgress } = {}) {
 
   // Followed = ongoing AO3 / Royal Road / Scribble Hub works with a source id.
   const RECHECK = new Set(['ao3', 'royalroad', 'scribblehub']);
-  const ongoing = (works || []).filter((w) => RECHECK.has(w.source) && w.status !== 'complete' && w.sourceId);
+  const ongoing = (works || []).filter((w) => RECHECK.has(w.source) && w.status !== 'complete' && w.sourceId && w.paused !== true);
   let newChapters = 0, checked = 0, failed = 0;
 
   for (const w of ongoing) {
@@ -36,7 +36,11 @@ export async function triggerSync({ onProgress } = {}) {
       if (w.source === 'ao3') {
         const fresh = await fetchWork(w.sourceId);
         if (fresh.restricted) continue;
-        total = fresh.chapters || 0; status = fresh.status; declaredTotal = fresh.chaptersTotal ?? declaredTotal;
+        total = fresh.chapters || 0;
+        declaredTotal = fresh.chaptersTotal ?? null;
+        // AO3 is only complete when its own parser explicitly reports complete
+        // with a declared total; an unknown x/? total must remain followable.
+        status = fresh.status === 'complete' && declaredTotal != null ? 'complete' : 'ongoing';
         if (total > stored) newChs = (fresh.chaptersData || []).filter((c) => c.n > stored);
       } else { // royalroad / scribblehub — re-read index page, fetch chapters beyond stored
         const ref = w.source === 'scribblehub' ? (w.url || w.sourceId) : w.sourceId; // SH needs the slugged URL
@@ -45,17 +49,22 @@ export async function triggerSync({ onProgress } = {}) {
       }
       // Auto-complete: reaching the declared final chapter finishes a work even if
       // the source's own "complete" flag hasn't flipped yet.
-      status = resolveCompletion(status, total, declaredTotal);
+      status = w.source === 'ao3'
+        ? (status || 'ongoing')
+        : resolveCompletion(status, total, declaredTotal, w.source);
       if (newChs.length) {
         await appendChapters(w.id, newChs);
         await recordChapterUpdate(w, newChs);
         const words = (w.words || 0) + newChs.reduce((s, c) => s + (c.words || 0), 0);
         await updateWork(w.id, {
-          chapters: total, chaptersTotal: status === 'complete' ? total : (w.chaptersTotal ?? null),
-          words, status, follow: status !== 'complete', sourceUpdated: new Date().toISOString(),
+          chapters: total,
+          chaptersTotal: status === 'complete' ? (declaredTotal ?? total) : (w.source === 'ao3' ? declaredTotal : (w.chaptersTotal ?? null)),
+          words, status,
+          follow: w.paused === true ? w.follow : status !== 'complete',
+          sourceUpdated: new Date().toISOString(),
         });
         newChapters += newChs.length;
-      } else if (status === 'complete') {
+      } else if (status === 'complete' && (w.source !== 'ao3' || declaredTotal != null)) {
         await updateWork(w.id, { status: 'complete', follow: false, chaptersTotal: total });
       }
     } catch (e) {

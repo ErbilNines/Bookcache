@@ -213,8 +213,9 @@ test('withinRetention: window, no-limit, and undated', () => {
 
 // ---- resolveCompletion ----------------------------------------------------
 test('resolveCompletion: declared final chapter completes the work', () => {
-  assert.equal(resolveCompletion('ongoing', 12, 12), 'complete'); // reached the end
-  assert.equal(resolveCompletion('ongoing', 12, 14), 'ongoing');  // more to come
-  assert.equal(resolveCompletion('ongoing', 5, null), 'ongoing'); // unknown total → unchanged
-  assert.equal(resolveCompletion('complete', 3, null), 'complete'); // already complete stays
+  assert.equal(resolveCompletion('ongoing', 12, 12, 'royalroad'), 'complete'); // RR/SH trust their totals
+  assert.equal(resolveCompletion('ongoing', 12, 14, 'scribblehub'), 'ongoing'); // more to come
+  assert.equal(resolveCompletion('ongoing', 5, null, 'royalroad'), 'ongoing'); // unknown total → unchanged
+  assert.equal(resolveCompletion('complete', 3, null, 'royalroad'), 'complete'); // already complete stays
+  assert.equal(resolveCompletion('ongoing', 12, 12, 'ao3'), 'ongoing'); // AO3 x/? and totals do not auto-complete here
 });
