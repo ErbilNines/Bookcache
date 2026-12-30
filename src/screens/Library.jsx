@@ -230,7 +230,10 @@ export function LibraryScreen({ works, layout = 'fandom', connected = true, onRe
 
   return (
     <div className="screen">
-      <Appbar large title="Library" actions={[syncAction]} />
+      <Appbar large title="Library" actions={[
+        syncAction,
+        { icon: 'solar:export-linear', onClick: () => nav.push('libraryviewer') },
+      ]} />
       {toast}
       <PullToRefresh onRefresh={doSync}>
         <div className="seg src-seg" style={{ margin: '0 20px 14px' }}>

@@ -62,6 +62,11 @@ export function SettingsScreen({ appMode, setAppMode, autoSync, setAutoSync, nav
             <div className="set-tx"><div className="set-h">Offline library</div><div className="set-d">{storageLine}</div></div>
             <Icon icon="solar:smartphone-linear" size={20} color="var(--text-tertiary)" />
           </div>
+          <button className="set-row pressable" style={{ width: '100%', textAlign: 'left' }} onClick={() => nav.push('libraryviewer')}>
+            <div className="set-ic" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}><Icon icon="solar:export-linear" size={18} /></div>
+            <div className="set-tx"><div className="set-h">Library viewer &amp; exports</div><div className="set-d">Select works, copy links, or export EPUBs</div></div>
+            <Icon icon="solar:alt-arrow-right-linear" size={18} color="var(--text-tertiary)" />
+          </button>
         </SetSection>
 
         <SetSection label="About">
