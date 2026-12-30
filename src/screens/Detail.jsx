@@ -236,7 +236,7 @@ export function StoryDetailScreen({ work, suggestion, onSaved, onRemoved, onRelo
             <div style={{ display: 'flex', gap: 10, padding: 13, borderRadius: 'var(--radius-md)', background: 'var(--info-soft)', marginBottom: 18 }}>
               <Icon icon="solar:book-bookmark-bold" size={20} color="var(--info)" style={{ flexShrink: 0, marginTop: 1 }} />
               <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--text-secondary)' }}>
-                <b style={{ color: 'var(--text-primary)' }}>BookStash can’t download published books.</b> If you’d like to read this, get it in <b>EPUB</b> format (buy it, or your library), then add it from <b>Library → Add files</b> to read it offline here.
+                <b style={{ color: 'var(--text-primary)' }}>Bookcache can’t download published books.</b> If you’d like to read this, get it in <b>EPUB</b> format (buy it, or your library), then add it from <b>Library → Add files</b> to read it offline here.
               </div>
             </div>
           )}
@@ -246,7 +246,7 @@ export function StoryDetailScreen({ work, suggestion, onSaved, onRemoved, onRelo
               style={{ display: 'flex', gap: 10, padding: 13, borderRadius: 'var(--radius-md)', background: 'var(--info-soft)', marginBottom: 18, width: '100%', textAlign: 'left', border: 'none' }}>
               <Icon icon="solar:bell-bold" size={20} color="var(--info)" style={{ flexShrink: 0, marginTop: 1 }} />
               <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--text-secondary)' }}>
-                <b style={{ color: 'var(--text-primary)' }}>This work is still updating.</b> Saving downloads everything posted so far, and BookStash re-checks it on every sync — new chapters download automatically as they go up.
+                <b style={{ color: 'var(--text-primary)' }}>This work is still updating.</b> Saving downloads everything posted so far, and Bookcache re-checks it on every sync — new chapters download automatically as they go up.
               </div>
               <Icon icon="solar:arrow-right-up-linear" size={18} color="var(--text-tertiary)" style={{ flexShrink: 0, alignSelf: 'center' }} />
             </button>
@@ -257,7 +257,7 @@ export function StoryDetailScreen({ work, suggestion, onSaved, onRemoved, onRelo
               style={{ display: 'flex', gap: 10, padding: 13, borderRadius: 'var(--radius-md)', background: 'var(--warning-soft)', marginBottom: 18, width: '100%', textAlign: 'left', border: 'none' }}>
               <Icon icon="solar:lock-keyhole-bold" size={20} color="var(--warning)" style={{ flexShrink: 0, marginTop: 1 }} />
               <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--text-secondary)' }}>
-                <b style={{ color: 'var(--text-primary)' }}>Restricted to AO3 members.</b> The author limited this work to logged-in AO3 users, so BookStash can’t download it. Tap to read it on AO3 — or add it by link from your logged-in account.
+                <b style={{ color: 'var(--text-primary)' }}>Restricted to AO3 members.</b> The author limited this work to logged-in AO3 users, so Bookcache can’t download it. Tap to read it on AO3 — or add it by link from your logged-in account.
               </div>
               <Icon icon="solar:arrow-right-up-linear" size={18} color="var(--text-tertiary)" style={{ flexShrink: 0, alignSelf: 'center' }} />
             </button>
@@ -267,7 +267,7 @@ export function StoryDetailScreen({ work, suggestion, onSaved, onRemoved, onRelo
             <div style={{ display: 'flex', gap: 10, padding: 13, borderRadius: 'var(--radius-md)', background: 'var(--warning-soft)', marginBottom: 18 }}>
               <Icon icon="solar:pause-circle-bold" size={20} color="var(--warning)" style={{ flexShrink: 0, marginTop: 1 }} />
               <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--text-secondary)' }}>
-                <b style={{ color: 'var(--text-primary)' }}>Sync paused.</b> BookStash will not check this work for updates until you resume it.
+                <b style={{ color: 'var(--text-primary)' }}>Sync paused.</b> Bookcache will not check this work for updates until you resume it.
               </div>
             </div>
           )}
@@ -276,7 +276,7 @@ export function StoryDetailScreen({ work, suggestion, onSaved, onRemoved, onRelo
             <div style={{ display: 'flex', gap: 10, padding: 13, borderRadius: 'var(--radius-md)', background: 'var(--success-soft, rgba(23,201,100,.12))', marginBottom: 18 }}>
               <Icon icon="solar:refresh-circle-bold" size={20} color="var(--success, #17c964)" style={{ flexShrink: 0, marginTop: 1 }} />
               <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--text-secondary)' }}>
-                <b style={{ color: 'var(--text-primary)' }}>Following — auto-updating.</b> This work is still ongoing, so BookStash checks it for new chapters on each sync (pull down to refresh, or tap Sync) and downloads them automatically. It stops on its own once the work is complete.
+                <b style={{ color: 'var(--text-primary)' }}>Following — auto-updating.</b> This work is still ongoing, so Bookcache checks it for new chapters on each sync (pull down to refresh, or tap Sync) and downloads them automatically. It stops on its own once the work is complete.
               </div>
             </div>
           )}
@@ -315,7 +315,7 @@ export function StoryDetailScreen({ work, suggestion, onSaved, onRemoved, onRelo
                 <div className="set-h">{openLabel}</div>
                 <div className="set-d">{meta.externalUrl
                   ? 'Open the external link you added to this work.'
-                  : `Bookmark, comment or follow on ${srcLabel} — BookStash only reads, never touches your account.`}</div>
+                  : `Bookmark, comment or follow on ${srcLabel} — Bookcache only reads, never touches your account.`}</div>
               </div>
               <Icon icon="solar:arrow-right-up-linear" size={18} color="var(--text-tertiary)" />
             </button>
