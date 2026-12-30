@@ -1,4 +1,4 @@
-package com.bookstash.app;
+package com.erbilnines.bookcache;
 
 import com.getcapacitor.BridgeActivity;
 
