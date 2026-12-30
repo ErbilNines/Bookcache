@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BookStash</string>
-    <string name="title_activity_main">BookStash</string>
-    <string name="package_name">com.bookstash.app</string>
-    <string name="custom_url_scheme">com.bookstash.app</string>
+    <string name="app_name">Bookcache</string>
+    <string name="title_activity_main">Bookcache</string>
+    <string name="package_name">com.erbilnines.bookcache</string>
+    <string name="custom_url_scheme">com.erbilnines.bookcache</string>
 </resources>

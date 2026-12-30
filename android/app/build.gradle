@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "com.bookstash.app"
+    namespace "com.erbilnines.bookcache"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.bookstash.app"
+        applicationId "com.erbilnines.bookcache"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 8029

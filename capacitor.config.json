@@ -1,6 +1,6 @@
 {
-  "appId": "com.bookstash.app",
-  "appName": "BookStash",
+  "appId": "com.erbilnines.bookcache",
+  "appName": "Bookcache",
   "webDir": "dist",
   "android": {
     "backgroundColor": "#0c0c0e"
