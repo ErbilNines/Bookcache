@@ -24,7 +24,7 @@ export function SettingsScreen({ appMode, setAppMode, autoSync, setAutoSync, nav
         <SetSection label="Sources">
           <button className="set-row pressable" style={{ width: '100%', textAlign: 'left' }} onClick={() => nav.push('connect')}>
             <div className="set-ic" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}><Icon icon="solar:widget-5-bold" size={18} /></div>
-            <div className="set-tx"><div className="set-h">How BookStash works</div><div className="set-d">Where stories come from</div></div>
+            <div className="set-tx"><div className="set-h">How Bookcache works</div><div className="set-d">Where stories come from</div></div>
             <Icon icon="solar:alt-arrow-right-linear" size={18} color="var(--text-tertiary)" />
           </button>
         </SetSection>
@@ -64,15 +64,15 @@ export function SettingsScreen({ appMode, setAppMode, autoSync, setAutoSync, nav
           </div>
         </SetSection>
 
-        <SetSection label="About & Support">
+        <SetSection label="About">
           <button className="set-row pressable" style={{ width: '100%', textAlign: 'left' }} onClick={() => nav.push('about')}>
             <div className="set-ic" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}><Icon icon="solar:heart-bold" size={18} /></div>
-            <div className="set-tx"><div className="set-h">About this project</div><div className="set-d">Free &amp; open source · leave a tip</div></div>
+            <div className="set-tx"><div className="set-h">About Bookcache</div><div className="set-d">Version 0.1.1 · fork credits &amp; licenses</div></div>
             <Icon icon="solar:alt-arrow-right-linear" size={18} color="var(--text-tertiary)" />
           </button>
         </SetSection>
 
-        <div style={{ textAlign: 'center', fontSize: 11.5, color: 'var(--text-tertiary)', paddingTop: 4 }}>BookStash · on-device · {APP_VERSION}</div>
+        <div style={{ textAlign: 'center', fontSize: 11.5, color: 'var(--text-tertiary)', paddingTop: 4 }}>Bookcache · on-device · {APP_VERSION}</div>
       </div>
     </div>
   );
@@ -88,25 +88,25 @@ function SetSection({ label, note, children }) {
   );
 }
 
-// ---- How BookStash works --------------------------------------------------
-// BookStash is a curated multi-source reader that runs entirely ON YOUR PHONE —
+// ---- How Bookcache works --------------------------------------------------
+// Bookcache is a curated multi-source reader that runs entirely ON YOUR PHONE —
 // no account, no server. This explains where stories come from and how to add them.
 const WAYS = [
   { icon: 'solar:magnifer-bold', title: 'Track tags & genres', body: 'Follow tags on AO3, or genres on Royal Road and Scribble Hub. New matching works surface in What’s New — fetched on your device.' },
-  { icon: 'solar:link-round-bold', title: 'Add by link', body: 'Paste a work’s URL and BookStash fetches a private, fully-offline copy — on your phone.' },
+  { icon: 'solar:link-round-bold', title: 'Add by link', body: 'Paste a work’s URL and Bookcache fetches a private, fully-offline copy — on your phone.' },
   { icon: 'solar:upload-minimalistic-bold', title: 'Upload a file', body: 'Bring your own EPUB, HTML, or TXT. It’s parsed on-device and stored offline.' },
-  { icon: 'solar:book-bookmark-bold', title: 'Discover books', body: 'Find books by the reader tags people use on Goodreads. BookStash can’t download published books — get the EPUB and upload it to read here.' },
+  { icon: 'solar:book-bookmark-bold', title: 'Discover books', body: 'Find books by the reader tags people use on Goodreads. Bookcache can’t download published books — get the EPUB and upload it to read here.' },
 ];
 
 export function ConnectScreen({ nav }) {
   return (
     <div className="screen view-enter">
-      <Appbar back={() => nav.pop()} title="How BookStash works" />
+      <Appbar back={() => nav.pop()} title="How Bookcache works" />
       <div className="scroll" style={{ padding: '8px 24px 28px' }}>
         <img src={owlUrl} alt="" style={{ height: 92, display: 'block', margin: '14px auto 18px' }} />
         <div style={{ textAlign: 'center', fontSize: 21, fontWeight: 800, letterSpacing: '-.02em', marginBottom: 8 }}>Your offline shelf, on your phone</div>
         <div style={{ textAlign: 'center', fontSize: 14, lineHeight: 1.55, color: 'var(--text-secondary)', maxWidth: 300, margin: '0 auto 24px' }}>
-          BookStash gathers stories from several sites into one offline library — all fetched and stored on your own device. No account, no server, nothing leaves your phone. You choose what comes in.
+          Bookcache gathers stories from several sites into one offline library — all fetched and stored on your own device. No account, no server, nothing leaves your phone. You choose what comes in.
         </div>
 
         <div className="set-group" style={{ display: 'flex', flexDirection: 'column' }}>
@@ -123,7 +123,7 @@ export function ConnectScreen({ nav }) {
         <div style={{ display: 'flex', gap: 11, padding: 14, borderRadius: 'var(--radius-md)', background: 'var(--info-soft)', marginTop: 14 }}>
           <Icon icon="solar:square-top-down-linear" size={20} color="var(--info)" style={{ flexShrink: 0, marginTop: 1 }} />
           <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--text-secondary)' }}>
-            Want to bookmark or comment? Use <b style={{ color: 'var(--text-primary)' }}>Open at source</b> from any story. BookStash only reads — it never acts on your behalf.
+            Want to bookmark or comment? Use <b style={{ color: 'var(--text-primary)' }}>Open at source</b> from any story. Bookcache only reads — it never acts on your behalf.
           </div>
         </div>
       </div>

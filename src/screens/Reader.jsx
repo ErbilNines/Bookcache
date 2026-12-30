@@ -311,7 +311,7 @@ function ReaderSettingsSheet({ open, onClose, settings, setSettings }) {
         </div>
         <button aria-pressed={settings.authorStyling !== false} onClick={() => set('authorStyling', settings.authorStyling === false)}
           style={{ flex: 'none', width: 50, height: 30, borderRadius: 999, border: 'none', cursor: 'pointer', position: 'relative',
-            background: settings.authorStyling !== false ? 'var(--reader-accent, #9353d3)' : 'var(--reader-border, rgba(128,128,128,.35))', transition: 'background .15s' }}>
+            background: settings.authorStyling !== false ? 'var(--reader-accent, #8C1D23)' : 'var(--reader-border, rgba(128,128,128,.35))', transition: 'background .15s' }}>
           <span style={{ position: 'absolute', top: 3, left: settings.authorStyling !== false ? 23 : 3, width: 24, height: 24, borderRadius: '50%', background: '#fff', transition: 'left .15s' }} />
         </button>
       </div>

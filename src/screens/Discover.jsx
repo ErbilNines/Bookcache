@@ -139,7 +139,7 @@ export function DiscoverScreen({ nav }) {
           <EmptyState
             icon="solar:hashtag-circle-linear"
             title="Nothing tracked here yet"
-            desc="Track a tag or a tag group and BookStash will surface matching works on each sync — fetched on your device."
+            desc="Track a tag or a tag group and Bookcache will surface matching works on each sync — fetched on your device."
             action={<button className="btn btn-lg btn-primary" onClick={() => setBuilderOpen(true)}>Track a tag</button>}
           />
         ) : (
@@ -612,7 +612,7 @@ export function TagGroupBuilder({ open, onClose, onCreated, initialSource = 'ao3
           )}
           {isBooks && (
             <div style={{ fontSize: 12, color: 'var(--text-tertiary)', marginTop: 7 }}>
-              Notify-only — BookStash can't download bought books. Matches show up to review, then you get the EPUB and upload it.
+              Notify-only — Bookcache can't download bought books. Matches show up to review, then you get the EPUB and upload it.
             </div>
           )}
         </div>

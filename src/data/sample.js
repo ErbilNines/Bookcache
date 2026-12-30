@@ -3,8 +3,8 @@
 // so there is no sample WORKS array here (that's the whole point).
 
 export const COVER_PALETTES = [
-  ['#7828c8', '#006fee'], // purple → blue (default look)
-  ['#481878', '#9353d3'], // deep violet
+  ['#8C1D23', '#2878B8'], // wine → blue (Bookcache)
+  ['#561116', '#E7AE89'], // burgundy → warm shell
   ['#0e447a', '#338ef7'], // ocean
   ['#7a1340', '#f54180'], // wine → rose
   ['#0e5a3a', '#17c964'], // forest
